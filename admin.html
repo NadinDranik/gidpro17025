@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Админ-панель — Гид PRO ГОСТ ISO/IEC 17025-2019</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function(){try{var t=localStorage.getItem('gost17025_theme');if(!t&&matchMedia('(prefers-color-scheme:dark)').matches)t='dark';document.documentElement.setAttribute('data-theme',t||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}})();
+  </script>
+</head>
+<body class="app-body admin-body">
+
+  <div class="admin-layout" id="admin-layout">
+    <div class="admin-sidebar-backdrop" id="admin-sidebar-backdrop" hidden></div>
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <a href="index.html" class="logo logo--sm admin-logo">
+        <span class="logo__text">Гид PRO <span class="logo__accent">17025</span></span>
+      </a>
+      <p class="admin-sidebar__label">Администрирование</p>
+      <nav class="admin-nav" id="admin-nav">
+        <button type="button" class="admin-nav__item active" data-panel="dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Обзор
+        </button>
+        <button type="button" class="admin-nav__item" data-panel="users">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          Пользователи
+        </button>
+        <button type="button" class="admin-nav__item" data-panel="subscriptions">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          Подписки
+        </button>
+        <button type="button" class="admin-nav__item" data-panel="pro-requests">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Запросы PRO
+          <span class="admin-nav__badge" id="nav-badge-pro-requests" hidden>0</span>
+        </button>
+        <button type="button" class="admin-nav__item" data-panel="topics">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+          PRO-темы
+        </button>
+        <button type="button" class="admin-nav__item" data-panel="site-contacts">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Обращения
+          <span class="admin-nav__badge" id="nav-badge-contacts" hidden>0</span>
+        </button>
+        <button type="button" class="admin-nav__item" data-panel="moderation">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Модерация
+        </button>
+      </nav>
+      <div class="admin-sidebar__footer">
+        <a href="chat.html" class="admin-nav__link">Перейти в чат</a>
+        <button type="button" class="admin-nav__link" id="admin-logout">Выйти</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-header">
+        <button type="button" class="admin-menu-toggle" id="admin-menu-toggle" aria-label="Меню разделов" title="Разделы">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <h1 class="admin-header__title" id="panel-title">Обзор</h1>
+        <div class="admin-header__tools">
+          <button type="button" class="theme-toggle" aria-label="Переключить тему" title="Тёмная тема">
+            <svg class="theme-toggle__moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+            <svg class="theme-toggle__sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </button>
+          <div class="admin-header__user" id="admin-user-info"></div>
+        </div>
+      </header>
+
+      <!-- Dashboard -->
+      <section class="admin-panel active" id="panel-dashboard">
+        <div class="stats-grid" id="stats-grid"></div>
+        <div class="admin-card">
+          <h2>Быстрые действия</h2>
+          <div class="quick-actions">
+            <button type="button" class="btn btn--primary" data-goto="users">Управление пользователями</button>
+            <button type="button" class="btn btn--outline" data-goto="subscriptions">Подписки PRO</button>
+            <button type="button" class="btn btn--outline" data-goto="pro-requests">Запросы на подписку</button>
+            <button type="button" class="btn btn--outline" data-goto="topics">Создать PRO-тему</button>
+            <button type="button" class="btn btn--outline" data-goto="site-contacts">Обращения с сайта</button>
+            <button type="button" class="btn btn--outline" data-goto="moderation">Модерация чатов</button>
+          </div>
+        </div>
+        <div class="admin-card" id="pro-requests-alert"></div>
+        <div class="admin-card" id="expiring-alert"></div>
+      </section>
+
+      <!-- Users -->
+      <section class="admin-panel" id="panel-users">
+        <div class="admin-toolbar">
+          <input type="search" id="users-search" placeholder="Поиск по email…">
+          <select id="users-filter">
+            <option value="all">Все пользователи</option>
+            <option value="active">Активные PRO</option>
+            <option value="expired">Истекшая подписка</option>
+            <option value="none">Без подписки</option>
+            <option value="blocked">Заблокированные</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table" id="users-table">
+            <thead>
+              <tr>
+                <th>Email</th>
+                <th>Регистрация</th>
+                <th>Статус</th>
+                <th>PRO до</th>
+                <th>Активность</th>
+                <th>Действия</th>
+              </tr>
+            </thead>
+            <tbody id="users-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Subscriptions -->
+      <section class="admin-panel" id="panel-subscriptions">
+        <div class="sub-tabs">
+          <button type="button" class="sub-tab active" data-subtab="active">Активные</button>
+          <button type="button" class="sub-tab" data-subtab="expiring">Истекают скоро</button>
+          <button type="button" class="sub-tab" data-subtab="expired">Истекшие</button>
+          <button type="button" class="sub-tab" data-subtab="none">Без подписки</button>
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Email</th>
+                <th>PRO до</th>
+                <th>Осталось</th>
+                <th>Действия</th>
+              </tr>
+            </thead>
+            <tbody id="subscriptions-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PRO subscription requests -->
+      <section class="admin-panel" id="panel-pro-requests">
+        <p class="admin-panel__hint">Здесь отображаются пользователи, которые написали в чат «Запрос PRO-доступа» и ожидают оформления подписки.</p>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Пользователь</th>
+                <th>Дата запроса</th>
+                <th>Последнее сообщение</th>
+                <th>Документ</th>
+                <th>Действия</th>
+              </tr>
+            </thead>
+            <tbody id="pro-requests-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Topics -->
+      <section class="admin-panel" id="panel-topics">
+        <div class="admin-toolbar">
+          <button type="button" class="btn btn--primary" id="create-topic-btn">+ Создать тему</button>
+        </div>
+        <div class="topics-admin-list" id="topics-admin-list"></div>
+      </section>
+
+      <!-- Site contact messages -->
+      <section class="admin-panel" id="panel-site-contacts">
+        <p class="admin-panel__hint">Сообщения, отправленные через форму на главной странице сайта.</p>
+        <div class="mod-list" id="site-contacts-list"></div>
+      </section>
+
+      <!-- Moderation -->
+      <section class="admin-panel" id="panel-moderation">
+        <div class="admin-toolbar">
+          <select id="mod-chat-filter">
+            <option value="all">Все чаты</option>
+            <option value="general">Общий чат</option>
+            <option value="pro">PRO-раздел</option>
+            <option value="pro-request">Запрос PRO-доступа</option>
+          </select>
+          <input type="search" id="mod-search" placeholder="Поиск сообщений…">
+        </div>
+        <div class="mod-list" id="mod-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal: User subscription -->
+  <div class="modal" id="sub-modal" role="dialog">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__content">
+      <button type="button" class="modal__close" data-close-modal>&times;</button>
+      <h2 class="modal__title">Управление PRO-доступом</h2>
+      <p class="modal__subtitle" id="sub-modal-email"></p>
+      <form id="sub-form" class="form">
+        <input type="hidden" id="sub-user-id">
+        <div class="form__group">
+          <label for="sub-end-date">Дата окончания подписки</label>
+          <input type="date" id="sub-end-date">
+        </div>
+        <div class="quick-extend">
+          <span>Быстрое продление:</span>
+          <button type="button" class="btn btn--outline btn--sm" data-days="30">+30 дней</button>
+          <button type="button" class="btn btn--outline btn--sm" data-days="90">+90 дней</button>
+          <button type="button" class="btn btn--outline btn--sm" data-days="365">+1 год</button>
+        </div>
+        <div class="form__actions">
+          <button type="submit" class="btn btn--primary">Сохранить</button>
+          <button type="button" class="btn btn--danger btn--outline" id="revoke-sub">Отключить PRO</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Topic -->
+  <div class="modal" id="topic-modal" role="dialog">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__content">
+      <button type="button" class="modal__close" data-close-modal>&times;</button>
+      <h2 class="modal__title" id="topic-modal-title">Создать тему</h2>
+      <form id="topic-form" class="form">
+        <input type="hidden" id="topic-id">
+        <div class="form__group">
+          <label for="topic-title">Название темы</label>
+          <input type="text" id="topic-title" required placeholder="Например: Внутренние аудиты">
+        </div>
+        <div class="form__group">
+          <label for="topic-desc">Описание</label>
+          <textarea id="topic-desc" rows="3" placeholder="Краткое описание темы"></textarea>
+        </div>
+        <div class="form__checkboxes">
+          <label class="checkbox">
+            <input type="checkbox" id="topic-pinned">
+            <span>Закрепить тему</span>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" id="topic-hidden">
+            <span>Скрыть тему</span>
+          </label>
+        </div>
+        <button type="submit" class="btn btn--primary btn--block">Сохранить</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="js/theme.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

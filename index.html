@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Гид PRO ГОСТ ISO/IEC 17025-2019 — профессиональное сообщество специалистов аккредитованных лабораторий.">
+  <title>Гид PRO ГОСТ ISO/IEC 17025-2019</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function(){try{var t=localStorage.getItem('gost17025_theme');if(!t&&matchMedia('(prefers-color-scheme:dark)').matches)t='dark';document.documentElement.setAttribute('data-theme',t||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}})();
+  </script>
+</head>
+<body>
+
+  <header class="header">
+    <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-hidden="true">
+    <div class="container header__inner">
+      <a href="#" class="logo">
+        <span class="logo__mark" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="32" height="32" rx="6" fill="currentColor" fill-opacity="0.15"/>
+            <path d="M8 22V10h3.2l4.8 7.2V10H19v12h-3.2L11 14.8V22H8z" fill="currentColor"/>
+            <path d="M21 22l5-12h3.5l-5 12H21z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="logo__text">Гид PRO <span class="logo__accent">17025</span></span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#about" class="nav__link">О проекте</a>
+        <a href="#topics" class="nav__link">Темы</a>
+        <a href="#access" class="nav__link">Доступ</a>
+        <a href="chat.html" class="nav__link">Чат</a>
+        <a href="#contacts" class="nav__link">Контакты</a>
+      </nav>
+      <div class="header__actions">
+        <button type="button" class="theme-toggle" aria-label="Переключить тему" title="Тёмная тема">
+          <svg class="theme-toggle__moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg class="theme-toggle__sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <div class="header__auth" id="header-auth">
+          <a href="#login" class="btn btn--ghost">Войти</a>
+          <a href="#register" class="btn btn--primary">Регистрация</a>
+        </div>
+      </div>
+      <label for="menu-toggle" class="burger" aria-label="Открыть меню">
+        <span></span><span></span><span></span>
+      </label>
+    </div>
+    <div class="mobile-menu">
+      <nav aria-label="Мобильная навигация">
+        <button type="button" class="theme-toggle theme-toggle--menu" aria-label="Переключить тему" title="Тёмная тема">
+          <svg class="theme-toggle__moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg class="theme-toggle__sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <span class="theme-toggle__label">Тёмная тема</span>
+        </button>
+        <a href="#about">О проекте</a>
+        <a href="#topics">Темы</a>
+        <a href="#access">Доступ</a>
+        <a href="chat.html">Чат</a>
+        <a href="#contacts">Контакты</a>
+        <div class="mobile-auth" id="mobile-auth">
+          <a href="#login">Войти</a>
+          <a href="#register" class="btn btn--primary">Регистрация</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Первый экран -->
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <div class="hero__badge">Экспертное сообщество лабораторий</div>
+        <h1 class="hero__title">Гид PRO ГОСТ ISO/IEC 17025-2019</h1>
+        <p class="hero__desc">
+          Профессиональное сообщество специалистов аккредитованных лабораторий.
+          Обсуждение требований ГОСТ ISO/IEC 17025-2019, критериев аккредитации,
+          документов Росаккредитации, подготовки к проверкам, несоответствий,
+          корректирующих действий и практических вопросов лабораторной деятельности.
+        </p>
+        <div class="user-account-banner" id="user-account-banner" hidden>
+          <div class="user-account-banner__avatar" id="user-banner-avatar" aria-hidden="true">U</div>
+          <div class="user-account-banner__body">
+            <p class="user-account-banner__welcome">Ваш аккаунт</p>
+            <p class="user-account-banner__email" id="user-banner-email"></p>
+            <p class="user-account-banner__subscription" id="user-banner-subscription"></p>
+          </div>
+        </div>
+        <div class="hero__actions" id="hero-actions">
+          <a href="#register" class="btn btn--primary btn--lg" id="hero-register">Зарегистрироваться</a>
+          <a href="#login" class="btn btn--outline btn--lg" id="hero-login">Войти</a>
+          <a href="chat.html?chat=pro-request" class="btn btn--pro btn--lg pro-access-link" id="hero-pro">Получить PRO-доступ</a>
+        </div>
+        <div class="hero__stats">
+          <div class="stat">
+            <span class="stat__value">17025</span>
+            <span class="stat__label">стандарт аккредитации</span>
+          </div>
+          <div class="stat">
+            <span class="stat__value">24/7</span>
+            <span class="stat__label">обмен опытом</span>
+          </div>
+          <div class="stat">
+            <span class="stat__value">PRO</span>
+            <span class="stat__label">закрытый раздел</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- О проекте -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__tag">О проекте</span>
+          <h2 class="section__title">Профессиональное пространство, а не просто чат</h2>
+          <p class="section__lead">
+            Это профессиональное сообщество специалистов лабораторной отрасли —
+            место для экспертного обмена знаниями и практическим опытом.
+          </p>
+        </div>
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+            <h3>Задавать вопросы</h3>
+            <p>Получайте ответы от коллег, сталкивавшихся с аналогичными ситуациями в лабораторной практике.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            </div>
+            <h3>Обсуждать реальные ситуации</h3>
+            <p>Разбирайте конкретные кейсы: от подготовки к проверкам до устранения несоответствий.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+            </div>
+            <h3>Обмениваться опытом</h3>
+            <p>Делитесь решениями, документами и подходами с коллегами из аккредитованных лабораторий.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <h3>Публиковать материалы</h3>
+            <p>Загружайте документы, изображения и файлы для совместной профессиональной работы.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Получать помощь коллег</h3>
+            <p>Коллективный опыт специалистов по аккредитации, качеству и лабораторной деятельности.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-card__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <h3>Участвовать в дискуссиях</h3>
+            <p>Профессиональные обсуждения требований стандарта и практики их применения.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Темы -->
+    <section class="section section--alt" id="topics">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__tag">Тематика</span>
+          <h2 class="section__title">Какие темы обсуждаются</h2>
+          <p class="section__lead">Актуальные вопросы аккредитации и лабораторной деятельности</p>
+        </div>
+        <ul class="topics-list">
+          <li>ГОСТ ISO/IEC 17025-2019</li>
+          <li>Критерии аккредитации</li>
+          <li>Процедуры СМК</li>
+          <li>Персонал</li>
+          <li>Оборудование</li>
+          <li>Помещения</li>
+          <li>Методы испытаний</li>
+          <li>Отбор проб</li>
+          <li>Неопределённость измерений</li>
+          <li>ВЛК</li>
+          <li>МСИ</li>
+          <li>ФГИС Росаккредитации</li>
+          <li>Протоколы испытаний</li>
+          <li>Жалобы</li>
+          <li>Несоответствия</li>
+          <li>Корректирующие действия</li>
+          <li>Внутренние аудиты</li>
+          <li>Анализ со стороны руководства</li>
+          <li>Подготовка к ПК</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Доступ -->
+    <section class="section" id="access">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__tag">Возможности</span>
+          <h2 class="section__title">Уровни доступа</h2>
+        </div>
+        <div class="access-grid">
+          <article class="access-card access-card--free">
+            <div class="access-card__header">
+              <span class="access-card__badge">Бесплатно</span>
+              <h3>Общее сообщество</h3>
+            </div>
+            <ul class="access-card__list">
+              <li>Регистрация на платформе</li>
+              <li>Общий чат сообщества</li>
+              <li>Чтение общедоступных сообщений</li>
+              <li>Участие в обсуждениях</li>
+              <li>Публикация сообщений</li>
+              <li>Прикрепление файлов</li>
+            </ul>
+            <a href="#register" class="btn btn--outline btn--block">Зарегистрироваться бесплатно</a>
+          </article>
+          <article class="access-card access-card--pro" id="pro">
+            <div class="access-card__header">
+              <span class="access-card__badge access-card__badge--pro">PRO</span>
+              <h3>Закрытый раздел</h3>
+            </div>
+            <ul class="access-card__list">
+              <li>Доступ к закрытому профессиональному сообществу</li>
+              <li>Специализированные темы</li>
+              <li>Возможность получать экспертные ответы</li>
+              <li>Дополнительные материалы участников</li>
+              <li>Структурированное обсуждение вопросов аккредитации</li>
+            </ul>
+            <a href="chat.html?chat=pro-request" class="btn btn--pro btn--block pro-access-link">Получить PRO-доступ</a>
+            <p class="access-card__note">Оплата оформляется через администратора</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Аудитория -->
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__tag">Для кого</span>
+          <h2 class="section__title">Целевая аудитория</h2>
+        </div>
+        <div class="audience-grid">
+          <div class="audience-item">Руководители лабораторий</div>
+          <div class="audience-item">Менеджеры по качеству</div>
+          <div class="audience-item">Специалисты по аккредитации</div>
+          <div class="audience-item">Внутренние аудиторы</div>
+          <div class="audience-item">Испытательные лаборатории</div>
+          <div class="audience-item">Калибровочные лаборатории</div>
+          <div class="audience-item">Лаборатории производственного контроля</div>
+          <div class="audience-item">Сотрудники, готовящиеся к проверкам</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Платформа -->
+    <section class="section platform">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__tag">Функционал</span>
+          <h2 class="section__title">Возможности платформы</h2>
+        </div>
+        <div class="platform-grid">
+          <article class="platform-card">
+            <h3>Общий чат</h3>
+            <p>Общение на профессиональные темы: сообщения, ответы, файлы, изображения, видео, поиск.</p>
+          </article>
+          <article class="platform-card">
+            <h3>PRO-раздел</h3>
+            <p>Закрытые темы, создаваемые администратором. Структурированные экспертные обсуждения.</p>
+          </article>
+          <article class="platform-card">
+            <h3>Работа с файлами</h3>
+            <p>PDF, DOC, DOCX, XLS, XLSX, JPG, PNG, WEBP, MP4 — с отображением автора, даты и размера.</p>
+          </article>
+          <article class="platform-card">
+            <h3>Поиск и уведомления</h3>
+            <p>Поиск по сообщениям, файлам и темам. Уведомления о новых ответах и статусе подписки.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Контакты -->
+    <section class="section section--alt contact-section" id="contacts">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__tag">Контакты</span>
+          <h2 class="section__title">Связаться с нами</h2>
+          <p class="section__lead">Напишите сообщение прямо на сайте или выберите удобный мессенджер</p>
+        </div>
+        <div class="contact-section__grid">
+          <aside class="contact-section__aside">
+            <h3 class="contact-section__subtitle">Мессенджеры</h3>
+            <p class="contact-section__text">Ответим на вопросы по аккредитации, PRO-доступу и работе платформы.</p>
+            <div class="contact-social contact-social--light">
+              <a href="https://max.ru/u/f9LHodD0cOKDAVR-vHKW32GuSxfr27ol4LzzwpkZqgYd4JicavrrOAmBw48" class="contact-social__link" target="_blank" rel="noopener noreferrer" aria-label="Написать в MAX" title="MAX">
+                <img src="assets/icon-max.png" alt="" width="48" height="48">
+              </a>
+              <a href="https://t.me/expert_Nadezhda" class="contact-social__link" target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram — @expert_Nadezhda" title="Telegram @expert_Nadezhda">
+                <img src="assets/icon-telegram.png" alt="" width="48" height="48">
+              </a>
+            </div>
+          </aside>
+          <form class="contact-form" id="site-contact-form">
+            <h3 class="contact-form__title">Сообщение на сайте</h3>
+            <p class="contact-form__hint">Администратор получит обращение и ответит удобным способом</p>
+            <div class="form__group">
+              <label for="contact-name">Имя</label>
+              <input type="text" id="contact-name" name="name" required placeholder="Ваше имя" autocomplete="name">
+            </div>
+            <div class="form__group">
+              <label for="contact-email">Email</label>
+              <input type="email" id="contact-email" name="email" required placeholder="example@lab.ru" autocomplete="email">
+            </div>
+            <div class="form__group">
+              <label for="contact-message">Сообщение</label>
+              <textarea id="contact-message" name="message" rows="5" required minlength="10" maxlength="2000" placeholder="Опишите ваш вопрос…"></textarea>
+            </div>
+            <button type="submit" class="btn btn--primary btn--block">Отправить сообщение</button>
+            <p class="contact-form__success" id="contact-success" hidden>Сообщение отправлено. Мы свяжемся с вами в ближайшее время.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a href="#" class="logo logo--footer">
+            <span class="logo__text">Гид PRO <span class="logo__accent">17025</span></span>
+          </a>
+          <p class="footer__desc">Профессиональное сообщество специалистов аккредитованных лабораторий</p>
+        </div>
+        <div class="footer__links">
+          <h4>Документы</h4>
+          <ul>
+            <li><a href="#terms">Пользовательское соглашение</a></li>
+            <li><a href="#offer">Публичная оферта</a></li>
+            <li><a href="#privacy">Политика конфиденциальности</a></li>
+            <li><a href="#consent">Согласие на обработку персональных данных</a></li>
+          </ul>
+        </div>
+        <div class="footer__contact">
+          <h4>Контакты</h4>
+          <p class="footer__contact-lead"><a href="#contacts">Написать на сайте</a> или в мессенджере</p>
+          <div class="contact-social">
+            <a href="https://max.ru/u/f9LHodD0cOKDAVR-vHKW32GuSxfr27ol4LzzwpkZqgYd4JicavrrOAmBw48" class="contact-social__link" target="_blank" rel="noopener noreferrer" aria-label="Написать в MAX" title="MAX">
+              <img src="assets/icon-max.png" alt="" width="48" height="48">
+            </a>
+            <a href="https://t.me/expert_Nadezhda" class="contact-social__link" target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram — @expert_Nadezhda" title="Telegram @expert_Nadezhda">
+              <img src="assets/icon-telegram.png" alt="" width="48" height="48">
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>&copy; 2026 Гид PRO ГОСТ ISO/IEC 17025-2019. Все права защищены.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модальное окно: Регистрация -->
+  <div class="modal" id="register" role="dialog" aria-labelledby="register-title" aria-modal="true">
+    <div class="modal__backdrop"></div>
+    <div class="modal__content">
+      <a href="#" class="modal__close" aria-label="Закрыть">&times;</a>
+      <h2 id="register-title" class="modal__title">Регистрация</h2>
+      <p class="modal__subtitle">Создайте аккаунт для доступа к сообществу</p>
+      <form class="form">
+        <div class="form__group">
+          <label for="reg-email">Email</label>
+          <input type="email" id="reg-email" name="email" required placeholder="example@lab.ru" autocomplete="email">
+        </div>
+        <div class="form__group">
+          <label for="reg-password">Пароль</label>
+          <input type="password" id="reg-password" name="password" required placeholder="Минимум 8 символов" autocomplete="new-password">
+        </div>
+        <div class="form__group">
+          <label for="reg-password-confirm">Подтверждение пароля</label>
+          <input type="password" id="reg-password-confirm" name="password_confirm" required placeholder="Повторите пароль" autocomplete="new-password">
+        </div>
+        <div class="form__checkboxes">
+          <label class="checkbox">
+            <input type="checkbox" name="terms" required>
+            <span>Согласен с <a href="#terms">пользовательским соглашением</a></span>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" name="privacy" required>
+            <span>Согласен с <a href="#privacy">политикой конфиденциальности</a></span>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" name="consent" required>
+            <span>Даю <a href="#consent">согласие на обработку персональных данных</a></span>
+          </label>
+        </div>
+        <button type="submit" class="btn btn--primary btn--block">Зарегистрироваться</button>
+      </form>
+      <p class="modal__footer-text">Уже есть аккаунт? <a href="#login">Войти</a></p>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Вход -->
+  <div class="modal" id="login" role="dialog" aria-labelledby="login-title" aria-modal="true">
+    <div class="modal__backdrop"></div>
+    <div class="modal__content">
+      <a href="#" class="modal__close" aria-label="Закрыть">&times;</a>
+      <h2 id="login-title" class="modal__title">Вход в систему</h2>
+      <p class="modal__subtitle">Войдите в свой аккаунт</p>
+      <form class="form">
+        <div class="form__group">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" name="email" required placeholder="example@lab.ru" autocomplete="email">
+        </div>
+        <div class="form__group">
+          <label for="login-password">Пароль</label>
+          <input type="password" id="login-password" name="password" required placeholder="Введите пароль" autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn--primary btn--block">Войти</button>
+      </form>
+      <p class="modal__footer-text">
+        <a href="#recover">Забыли пароль?</a> ·
+        <a href="#register">Создать аккаунт</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Восстановление пароля -->
+  <div class="modal" id="recover" role="dialog" aria-labelledby="recover-title" aria-modal="true">
+    <div class="modal__backdrop"></div>
+    <div class="modal__content">
+      <a href="#" class="modal__close" aria-label="Закрыть">&times;</a>
+      <h2 id="recover-title" class="modal__title">Восстановление пароля</h2>
+      <p class="modal__subtitle">Укажите email — мы отправим ссылку для сброса пароля</p>
+      <form class="form">
+        <div class="form__group">
+          <label for="recover-email">Email</label>
+          <input type="email" id="recover-email" name="email" required placeholder="example@lab.ru" autocomplete="email">
+        </div>
+        <button type="submit" class="btn btn--primary btn--block">Отправить ссылку</button>
+      </form>
+      <p class="modal__footer-text"><a href="#login">Вернуться ко входу</a></p>
+    </div>
+  </div>
+
+  <!-- Юридические документы -->
+  <div class="modal modal--doc" id="terms" role="dialog" aria-labelledby="terms-title" aria-modal="true">
+    <div class="modal__backdrop"></div>
+    <div class="modal__content modal__content--wide">
+      <a href="#" class="modal__close" aria-label="Закрыть">&times;</a>
+      <h2 id="terms-title" class="modal__title">Пользовательское соглашение</h2>
+      <div class="doc-content">
+        <p><strong>1. Общие положения</strong></p>
+        <p>Настоящее Пользовательское соглашение регулирует отношения между администрацией платформы «Гид PRO ГОСТ ISO/IEC 17025-2019» и пользователями сервиса.</p>
+        <p><strong>2. Предмет соглашения</strong></p>
+        <p>Администрация предоставляет пользователю доступ к профессиональному сообществу специалистов аккредитованных лабораторий на условиях настоящего соглашения.</p>
+        <p><strong>3. Права и обязанности пользователя</strong></p>
+        <p>Пользователь обязуется соблюдать правила сообщества, не размещать материалы, нарушающие законодательство РФ, и уважать профессиональные стандарты общения.</p>
+        <p><strong>4. Ограничение ответственности</strong></p>
+        <p>Информация, размещённая участниками сообщества, носит рекомендательный характер и не является официальной консультацией.</p>
+        <p><em>Документ является шаблоном и подлежит редактированию администратором.</em></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal modal--doc" id="offer" role="dialog" aria-labelledby="offer-title" aria-modal="true">
+    <div class="modal__backdrop"></div>
+    <div class="modal__content modal__content--wide">
+      <a href="#" class="modal__close" aria-label="Закрыть">&times;</a>
+      <h2 id="offer-title" class="modal__title">Публичная оферта</h2>
+      <div class="doc-content">
+        <p><strong>1. Предмет оферты</strong></p>
+        <p>Настоящая публичная оферта является предложением администрации заключить договор на предоставление PRO-доступа к закрытому разделу платформы.</p>
+        <p><strong>2. Условия предоставления PRO-доступа</strong></p>
+        <p>PRO-доступ предоставляется на определённый срок после подтверждения оплаты администратором. Автоматические платёжные системы на данном этапе не используются.</p>
+        <p><strong>3. Порядок акцепта</strong></p>
+        <p>Акцептом оферты является обращение к администратору и подтверждение оплаты.</p>
+        <p><em>Документ является шаблоном и подлежит редактированию администратором.</em></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal modal--doc" id="privacy" role="dialog" aria-labelledby="privacy-title" aria-modal="true">
+    <div class="modal__backdrop"></div>
+    <div class="modal__content modal__content--wide">
+      <a href="#" class="modal__close" aria-label="Закрыть">&times;</a>
+      <h2 id="privacy-title" class="modal__title">Политика конфиденциальности</h2>
+      <div class="doc-content">
+        <p><strong>1. Сбор данных</strong></p>
+        <p>Мы собираем email, данные регистрации и информацию об активности на платформе для обеспечения работы сервиса.</p>
+        <p><strong>2. Использование данных</strong></p>
+        <p>Персональные данные используются исключительно для предоставления доступа к платформе, уведомлений и управления подпиской.</p>
+        <p><strong>3. Защита данных</strong></p>
+        <p>Администрация принимает необходимые меры для защиты персональных данных пользователей.</p>
+        <p><em>Документ является шаблоном и подлежит редактированию администратором.</em></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal modal--doc" id="consent" role="dialog" aria-labelledby="consent-title" aria-modal="true">
+    <div class="modal__backdrop"></div>
+    <div class="modal__content modal__content--wide">
+      <a href="#" class="modal__close" aria-label="Закрыть">&times;</a>
+      <h2 id="consent-title" class="modal__title">Согласие на обработку персональных данных</h2>
+      <div class="doc-content">
+        <p>Я даю согласие администрации платформы «Гид PRO ГОСТ ISO/IEC 17025-2019» на обработку моих персональных данных, включая:</p>
+        <ul>
+          <li>адрес электронной почты;</li>
+          <li>данные об активности на платформе;</li>
+          <li>информацию о статусе подписки.</li>
+        </ul>
+        <p>Обработка осуществляется в целях предоставления доступа к сервису, технической поддержки и информирования о статусе подписки.</p>
+        <p>Согласие действует до момента его отзыва путём обращения к администратору.</p>
+        <p><em>Документ является шаблоном и подлежит редактированию администратором.</em></p>
+      </div>
+    </div>
+  </div>
+
+  <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Быстрая навигация">
+    <a href="#" class="mobile-bottom-nav__item" data-section="top">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1V9.5z"/></svg>
+      <span>Главная</span>
+    </a>
+    <a href="#about" class="mobile-bottom-nav__item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      <span>О проекте</span>
+    </a>
+    <a href="#access" class="mobile-bottom-nav__item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+      <span>Доступ</span>
+    </a>
+    <a href="#contacts" class="mobile-bottom-nav__item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      <span>Контакты</span>
+    </a>
+    <a href="chat.html" class="mobile-bottom-nav__item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      <span>Чат</span>
+    </a>
+  </nav>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="js/theme.js"></script>
+  <script src="js/password-toggle.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

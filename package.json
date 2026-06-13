@@ -1,0 +1,26 @@
+{
+  "name": "gost17025-pro",
+  "version": "1.0.0",
+  "description": "Профессиональное веб-сообщество специалистов аккредитованных лабораторий — Гид PRO ГОСТ ISO/IEC 17025-2019",
+  "private": true,
+  "scripts": {
+    "start": "serve . -l 3000",
+    "dev": "serve . -l 3000",
+    "preview": "serve . -l 4173"
+  },
+  "keywords": [
+    "iso-17025",
+    "аккредитация",
+    "лаборатория",
+    "чат",
+    "сообщество"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "serve": "^14.2.4"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

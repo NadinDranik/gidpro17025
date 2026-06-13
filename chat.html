@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Чат — Гид PRO ГОСТ ISO/IEC 17025-2019</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function(){try{var t=localStorage.getItem('gost17025_theme');if(!t&&matchMedia('(prefers-color-scheme:dark)').matches)t='dark';document.documentElement.setAttribute('data-theme',t||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}})();
+  </script>
+</head>
+<body class="app-body">
+
+  <header class="app-header">
+    <div class="app-header__inner">
+      <a href="index.html" class="logo logo--sm">
+        <span class="logo__text">Гид PRO <span class="logo__accent">17025</span></span>
+      </a>
+      <div class="app-header__search">
+        <input type="search" id="search-input" placeholder="Поиск по сообщениям, файлам, темам…" autocomplete="off">
+        <div class="search-results" id="search-results" hidden></div>
+      </div>
+      <div class="app-header__actions">
+        <a href="admin.html" class="admin-header-link" id="admin-header-link" hidden aria-label="Админ-панель" title="Админ-панель">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        </a>
+        <button type="button" class="theme-toggle" aria-label="Переключить тему" title="Тёмная тема">
+          <svg class="theme-toggle__moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg class="theme-toggle__sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <div class="notifications-wrap">
+          <button type="button" class="icon-btn" id="notifications-btn" aria-label="Уведомления">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+            <span class="badge" id="notifications-badge" hidden>0</span>
+          </button>
+          <div class="notifications-panel" id="notifications-panel" hidden>
+            <div class="notifications-panel__header">
+              <span>Уведомления</span>
+              <button type="button" id="mark-all-read">Прочитать все</button>
+            </div>
+            <div class="notifications-panel__list" id="notifications-list"></div>
+          </div>
+        </div>
+        <div class="user-menu" id="user-menu">
+          <button type="button" class="user-menu__btn" id="user-menu-btn">
+            <span class="user-menu__avatar" id="user-avatar">U</span>
+            <span class="user-menu__email" id="user-email"></span>
+          </button>
+          <div class="user-menu__dropdown" id="user-dropdown" hidden>
+            <div class="user-menu__status" id="user-status"></div>
+            <a href="index.html">На главную</a>
+            <a href="admin.html" id="admin-link" hidden>Админ-панель</a>
+            <button type="button" id="logout-btn">Выйти</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="chat-layout" id="chat-layout">
+    <div class="chat-sidebar-backdrop" id="chat-sidebar-backdrop" hidden></div>
+    <aside class="chat-sidebar" id="chat-sidebar">
+      <div class="chat-sidebar__section">
+        <h3 class="chat-sidebar__title">Сообщество</h3>
+        <div class="chat-nav-list">
+          <button type="button" class="chat-nav-item active" data-chat="general" id="nav-general" title="Общий чат" aria-label="Общий чат">
+            <span class="chat-nav-item__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            </span>
+            <span class="chat-nav-item__label">
+              <span class="chat-nav-item__name chat-nav-item__name--full">Общий чат</span>
+              <span class="chat-nav-item__name chat-nav-item__name--short">Общий</span>
+            </span>
+          </button>
+          <button type="button" class="chat-nav-item chat-nav-item--pro-request" data-chat="pro-request" id="nav-pro-request" title="Запрос PRO-доступа" aria-label="Запрос PRO-доступа">
+            <span class="chat-nav-item__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </span>
+            <span class="chat-nav-item__label">
+              <span class="chat-nav-item__name chat-nav-item__name--full">Запрос PRO-доступа</span>
+              <span class="chat-nav-item__name chat-nav-item__name--short">PRO запрос</span>
+            </span>
+          </button>
+        </div>
+      </div>
+      <div class="chat-sidebar__section">
+        <div class="chat-sidebar__head">
+          <h3 class="chat-sidebar__title">PRO-раздел</h3>
+          <span class="pro-badge" id="pro-badge">PRO</span>
+        </div>
+        <div id="pro-locked" class="pro-locked" hidden>
+          <p>Закрытый раздел доступен только с активной PRO-подпиской.</p>
+          <a href="chat.html?chat=pro-request" class="btn btn--pro btn--sm">Получить PRO</a>
+        </div>
+        <div id="topics-list" class="topics-nav"></div>
+      </div>
+    </aside>
+
+    <main class="chat-main">
+      <div class="chat-main__header" id="chat-header">
+        <button type="button" class="chat-chats-toggle" id="chat-chats-toggle" aria-label="Список чатов" title="Чаты">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="chat-main__header-text">
+          <h1 class="chat-main__title" id="chat-title">Общий чат</h1>
+          <p class="chat-main__desc" id="chat-desc">Общение участников на профессиональные темы</p>
+        </div>
+      </div>
+
+      <div class="chat-messages" id="chat-messages"></div>
+
+      <div class="reply-bar" id="reply-bar" hidden>
+        <span>Ответ на сообщение</span>
+        <button type="button" id="cancel-reply" aria-label="Отменить">&times;</button>
+      </div>
+
+      <form class="chat-compose" id="chat-form">
+        <div class="chat-compose__attachments" id="pending-attachments"></div>
+        <div class="chat-compose__row">
+          <label class="attach-btn" title="Прикрепить файл">
+            <input type="file" id="file-input" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.webp,.mp4" hidden>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg>
+          </label>
+          <textarea id="message-input" rows="1" placeholder="Сообщение…"></textarea>
+          <button type="submit" class="send-btn" aria-label="Отправить" title="Отправить">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+          </button>
+        </div>
+        <p class="chat-compose__hint">PDF, DOC, DOCX, XLS, XLSX, JPG, PNG, WEBP, MP4 — до 50 МБ (хранилище IndexedDB)</p>
+      </form>
+    </main>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <div class="modal" id="image-modal" role="dialog">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__content modal__content--image">
+      <button type="button" class="modal__close" data-close-modal aria-label="Закрыть">&times;</button>
+      <img id="image-modal-img" src="" alt="">
+    </div>
+  </div>
+
+  <script src="js/theme.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/chat.js"></script>
+</body>
+</html>
